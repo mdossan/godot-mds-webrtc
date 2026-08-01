@@ -3,6 +3,7 @@ class_name MdsWebRTC extends Node
 #region signals
 signal socket_ready
 signal game_started(peer_ids: Array[int])
+signal remote_game_started()
 signal new_player_joined(new_player_id: int)
 signal lobby_created()
 signal received_lobbies(lobbies: Array[Dictionary])
@@ -15,6 +16,7 @@ signal player_is_ready(player_id: int)
 @export var mds_lobby_state: MdsLobbyState = preload("res://addons/mds_webrtc/mds_lobby_state.tres")
 @export var mds_player_state: MdsPlayerState = preload("res://addons/mds_webrtc/mds_player_state.tres")
 @export var game_key: String
+@export var websocket_url: String = "ws://localhost:4242"
 
 var _number_of_players: int = 1
 var webrtc = WebRTCMultiplayerPeer.new()
@@ -23,6 +25,7 @@ var webrtc = WebRTCMultiplayerPeer.new()
 #region Godot's Lifecyles
 
 func _ready() -> void:
+	%MdsSocketClient.websocket_url = websocket_url
 	multiplayer.peer_connected.connect(_on_peer_connected)
 
 func _process(_delta):
@@ -32,12 +35,8 @@ func _process(_delta):
 
 #region Public
 
-func start_game():
-	%MdsSocketClient.close()
-	var peer_ids: Array[int] = []
-	peer_ids.assign(webrtc.get_peers().keys())
-	peer_ids.push_front(mds_player_state.player_id)
-	game_started.emit(peer_ids)
+func set_player_name(new_player_name: String) -> void:
+	mds_player_state.player_name = new_player_name
 
 func create_lobby():
 	if mds_player_state.player_name == "":
@@ -67,6 +66,14 @@ func list_lobbies():
 		"type": "LIST_LOBBIES",
 	})
 	print_debug("[MdsWebRTC] Lobby listing request sent to signaling server")
+
+func start_game():
+	%MdsSocketClient.close()
+	var peer_ids: Array[int] = []
+	peer_ids.assign(webrtc.get_peers().keys())
+	peer_ids.push_front(mds_player_state.player_id)
+	game_started.emit(peer_ids)
+	start_game_for_remote_players.rpc()
 
 #endregion
 
@@ -170,4 +177,8 @@ func pong(remote_player_id: int, number_of_connections: int):
 	if number_of_connections == _number_of_players - 1:
 		mds_lobby_state.ready_players[remote_player_id] = true
 		mds_lobby_state.emit_changed()
+
+@rpc("authority", "call_remote", "reliable")
+func start_game_for_remote_players():
+	remote_game_started.emit()
 #endregion

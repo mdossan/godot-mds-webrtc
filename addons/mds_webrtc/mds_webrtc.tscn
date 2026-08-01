@@ -13,5 +13,6 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 script = ExtResource("2_8um5a")
 mds_webrtc = NodePath("..")
+websocket_url = "wss://signaling.mdossan.dev:4242"
 
 [connection signal="timeout" from="ConnectionCheckerTimer" to="." method="_on_connection_checker_timer"]
