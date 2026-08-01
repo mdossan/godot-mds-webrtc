@@ -2,7 +2,6 @@ class_name MdsHandshakeSync extends Node
 
 signal player_to_sync_added(player_id: int)
 
-@export var parent: Node3D
 @export var remote_players_id: Array[int] = []
 
 func _ready() -> void:
@@ -11,6 +10,9 @@ func _ready() -> void:
 
 	if get_multiplayer_authority() != multiplayer.get_unique_id():
 		enable_sync_for_remote_player.rpc_id(get_multiplayer_authority(), multiplayer.get_unique_id())
+
+func desync() -> void:
+	remote_players_id = []
 
 @rpc("any_peer", "reliable")
 func enable_sync_for_remote_player(remote_player_id: int):
