@@ -8,6 +8,7 @@
 
 @export var mds_lobby_state: MdsLobbyState = preload("res://addons/mds_webrtc/mds_lobby_state.tres")
 
+# Host should call this to start spawning players
 func init_players_spawn() -> void:
 	for player_id in mds_lobby_state.player_ids:
 		if player_id == get_multiplayer_authority():
