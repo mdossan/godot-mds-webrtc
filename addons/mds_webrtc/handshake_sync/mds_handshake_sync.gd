@@ -5,10 +5,10 @@ signal player_to_sync_added(player_id: int)
 @export var remote_players_id: Array[int] = []
 
 func _ready() -> void:
-	if get_multiplayer_authority() == multiplayer.get_unique_id():
+	if is_multiplayer_authority():
 		multiplayer.peer_disconnected.connect(func(disconnected_player_id): remote_players_id.erase(disconnected_player_id))
 
-	if get_multiplayer_authority() != multiplayer.get_unique_id():
+	if not is_multiplayer_authority():
 		enable_sync_for_remote_player.rpc_id(get_multiplayer_authority(), multiplayer.get_unique_id())
 
 func desync() -> void:
