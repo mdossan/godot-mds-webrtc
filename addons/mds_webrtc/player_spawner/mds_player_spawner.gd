@@ -6,11 +6,11 @@
 # player_id now make rpc to all players to make them spawn his player
 # remote players then ping to start synchronization
 
-@export var mds_lobby_state: MdsLobbyState = preload("res://addons/mds_webrtc/mds_lobby_state.tres")
+@export var mds_webrtc_bridge: MdsWebRtcBridge = preload("res://addons/mds_webrtc/mds_webrtc_bridge.tres")
 
 # Host should call this to start spawning players
 func init_players_spawn() -> void:
-	for player_id in mds_lobby_state.player_ids:
+	for player_id in mds_webrtc_bridge.player_ids:
 		if player_id == get_multiplayer_authority():
 			spawn_player(player_id)
 		else:

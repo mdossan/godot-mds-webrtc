@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="MdsWebRtcResource" format=3 uid="uid://cuiydqnj0k2nm"]
+
+[ext_resource type="Script" uid="uid://jyox5g76o8d3" path="res://addons/mds_webrtc/mds_webrtc_bridge.gd" id="1_hpyi4"]
+
+[resource]
+script = ExtResource("1_hpyi4")
+metadata/_custom_type_script = "uid://jyox5g76o8d3"

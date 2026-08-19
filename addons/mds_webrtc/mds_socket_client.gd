@@ -1,6 +1,7 @@
 class_name MdsSocketClient extends Node
 
 @export var mds_webrtc: MdsWebRTC
+@export var mds_webrtc_bridge: MdsWebRtcBridge = preload("res://addons/mds_webrtc/mds_webrtc_bridge.tres")
 @export var websocket_url = "ws://localhost:4242"
 var socket: WebSocketPeer = WebSocketPeer.new()
 var socket_init_in_progress = true
@@ -33,5 +34,5 @@ func register():
 	send_data({
 		"type": "REGISTER",
 		"gameKey": mds_webrtc.game_key,
-		"playerId": mds_webrtc.mds_player_state.player_id
+		"playerId": mds_webrtc_bridge.player_id
 	})
